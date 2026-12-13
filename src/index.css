@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+    --font-sans: 'Urbanist', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h2, h3, h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CORE-inspired tactile scrollbars */
+.clinic-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.clinic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clinic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(143, 140, 133, 0.35);
+  border-radius: 9999px;
+}
+
+.clinic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 154, 43, 0.55);
+}
+
+/* Dedicated print layout for Official OPD Slips, Reports, and Payment Receipts */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .printable-document,
+  .printable-document * {
+    visibility: visible;
+  }
+
+  .printable-document {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 24px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

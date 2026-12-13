@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile for patient, doctor, or hospital admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "age": { "type": "number" },
+        "city": { "type": "string", "maxLength": 100 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["patient", "doctor", "admin"] },
+        "doctorId": { "type": "string", "maxLength": 40 },
+        "specialty": { "type": "string", "maxLength": 80 },
+        "otpVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "age", "city", "mobile", "role", "otpVerified", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role registry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Family member under a patient account",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "relation": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "relation", "age", "gender", "createdAt"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Date-wise AI and doctor consultation chat record",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyMemberId": { "type": "string", "maxLength": 128 },
+        "familyMemberName": { "type": "string", "maxLength": 100 },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "userMessage": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "aiReply": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "language": { "type": "string", "enum": ["hi", "en", "hinglish"] },
+        "possibleCondition": { "type": "string", "maxLength": 200 },
+        "urgencyLevel": { "type": "string", "enum": ["routine", "moderate", "urgent"] },
+        "suggestedMedicines": { "type": "array" },
+        "smartFollowUps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "familyMemberId", "familyMemberName", "patientName", "doctorName", "dateKey", "userMessage", "aiReply", "language", "possibleCondition", "urgencyLevel", "suggestedMedicines", "smartFollowUps", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Hospital doctor appointment booking",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "familyMemberName": { "type": "string", "maxLength": 100 },
+        "doctorId": { "type": "string", "maxLength": 40 },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "specialty": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 20 },
+        "timeSlot": { "type": "string", "maxLength": 30 },
+        "fee": { "type": "number" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] },
+        "reminderEnabled": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "patientName", "familyMemberName", "doctorId", "doctorName", "specialty", "date", "timeSlot", "fee", "status", "reminderEnabled", "notes", "createdAt", "updatedAt"]
+    },
+    "Admission": {
+      "title": "Admission",
+      "description": "Hospital ward admission and auto-assigned bed record",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "familyMemberName": { "type": "string", "maxLength": 100 },
+        "wardType": { "type": "string", "enum": ["General", "Private", "ICU"] },
+        "days": { "type": "number" },
+        "bedNumber": { "type": "string", "maxLength": 30 },
+        "dailyRate": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["admitted", "discharged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "patientName", "familyMemberName", "wardType", "days", "bedNumber", "dailyRate", "totalCost", "status", "createdAt", "updatedAt"]
+    },
+    "MedicalReport": {
+      "title": "MedicalReport",
+      "description": "Private medical test report or doctor clinical note",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "familyMemberName": { "type": "string", "maxLength": 100 },
+        "reportType": { "type": "string", "enum": ["Blood Test", "X-Ray", "Ultrasound", "Doctor Note"] },
+        "title": { "type": "string", "maxLength": 150 },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "findings": { "type": "string", "maxLength": 2500 },
+        "reportDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "patientName", "familyMemberName", "reportType", "title", "doctorName", "summary", "findings", "reportDate", "createdAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Billing, payment method, and official receipt",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 200 },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "method": { "type": "string", "enum": ["UPI", "Card", "Cash"] },
+        "receiptNo": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["paid", "partial", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "patientName", "description", "totalAmount", "paidAmount", "dueAmount", "method", "receiptNo", "status", "createdAt", "updatedAt"]
+    },
+    "PrescriptionSlip": {
+      "title": "PrescriptionSlip",
+      "description": "Printable hospital OPD slip / parchi",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slipNo": { "type": "string", "maxLength": 40 },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "patientAge": { "type": "number" },
+        "patientCity": { "type": "string", "maxLength": 100 },
+        "familyMemberName": { "type": "string", "maxLength": 100 },
+        "illness": { "type": "string", "maxLength": 300 },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "medicines": { "type": "array" },
+        "advice": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "slipNo", "patientName", "patientAge", "patientCity", "familyMemberName", "illness", "doctorName", "medicines", "advice", "createdAt"]
+    },
+    "MedicineReminder": {
+      "title": "MedicineReminder",
+      "description": "Scheduled medication reminder",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyMemberName": { "type": "string", "maxLength": 100 },
+        "medicineName": { "type": "string", "maxLength": 120 },
+        "dosage": { "type": "string", "maxLength": 120 },
+        "timeLabel": { "type": "string", "maxLength": 60 },
+        "takenToday": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "familyMemberName", "medicineName", "dosage", "timeLabel", "takenToday", "createdAt", "updatedAt"]
+    },
+    "DoctorRating": {
+      "title": "DoctorRating",
+      "description": "Post-checkup star rating for a doctor",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "doctorId": { "type": "string", "maxLength": 40 },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "stars": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "patientName", "doctorId", "doctorName", "stars", "comment", "createdAt"]
+    },
+    "EmergencyAlert": {
+      "title": "EmergencyAlert",
+      "description": "Hospital SOS emergency dispatch record",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "locationText": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["dispatched", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "patientName", "mobile", "locationText", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolation"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted hospital admin registry"
+    },
+    "/doctors/{doctorUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin-approved doctor staff registry"
+    },
+    "/familyMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "Family profiles linked to a patient account"
+    },
+    "/consultations/{consultId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Date-wise patient consultation history"
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Doctor appointment bookings"
+    },
+    "/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/Admission" },
+      "description": "Ward admissions and auto-assigned beds"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MedicalReport" },
+      "description": "Private blood test, X-ray, ultrasound, and doctor reports"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Patient fee payments and receipts"
+    },
+    "/slips/{slipId}": {
+      "schema": { "$ref": "#/entities/PrescriptionSlip" },
+      "description": "Official printable OPD prescription slips"
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/MedicineReminder" },
+      "description": "Scheduled medication reminders"
+    },
+    "/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/DoctorRating" },
+      "description": "Doctor star ratings from patients"
+    },
+    "/emergencies/{emergencyId}": {
+      "schema": { "$ref": "#/entities/EmergencyAlert" },
+      "description": "Emergency SOS alerts with location"
+    }
+  }
+}

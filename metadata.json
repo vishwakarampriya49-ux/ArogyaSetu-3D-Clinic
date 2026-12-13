@@ -1,0 +1,6 @@
+{
+  "name": "ArogyaSetu 3D Clinic",
+  "description": "Bilingual 3D AI Hospital Consultation Room with Voice Doctor, Patient Slips, Appointments, Reports, Admissions, and Payments.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
